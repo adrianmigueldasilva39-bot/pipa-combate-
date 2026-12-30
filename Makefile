@@ -5,17 +5,17 @@ include $(PSL1GHT)/ppu_rules
 
 .DEFAULT_GOAL := all
 
-TARGET    := pipa
-TITLE     := Pipa Combate
-APPID     := PIPA00001
+TARGET    := 8ball
+TITLE     := 8 Ball Pool PS3
+APPID     := HBPOOL001
 CONTENTID := UP0001-$(APPID)_00-0000000000000000
 SFOXML    := sfo.xml
 PORTLIBS  := $(PS3DEV)/portlibs/ppu
 
 MACHDEP := -mhard-float -fmodulo-sched -ffunction-sections -fdata-sections
-CFLAGS  := -O2 -Wall -mcpu=cell $(MACHDEP) -I$(PSL1GHT)/ppu/include -I$(PORTLIBS)/include
+CFLAGS  := -O3 -Wall -mcpu=cell -ffast-math -funroll-loops $(MACHDEP) -I$(PSL1GHT)/ppu/include -I$(PORTLIBS)/include
 LDFLAGS := $(MACHDEP) -L$(PSL1GHT)/ppu/lib -L$(PORTLIBS)/lib
-LIBS    := -lrsx -lgcm_sys -lio -lsysutil -lrt -llv2 -lm
+LIBS    := -lrsx -lgcm_sys -lio -lsysutil -lsysfs -lrt -llv2 -lm
 
 all: $(TARGET).pkg
 
