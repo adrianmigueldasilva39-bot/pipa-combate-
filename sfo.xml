@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<paramsfo>
+  <param key="APP_VER">01.00</param>
+  <param key="ATTRIBUTE">0</param>
+  <param key="BOOTABLE">1</param>
+  <param key="CATEGORY">HG</param>
+  <param key="LICENSE">Homebrew</param>
+  <param key="PARENTAL_LEVEL">1</param>
+  <param key="PS3_SYSTEM_VER">03.4000</param>
+  <param key="RESOLUTION">63</param>
+  <param key="SOUND_FORMAT">1</param>
+  <param key="TITLE">8 Ball Pool PS3</param>
+  <param key="TITLE_ID">HBPOOL001</param>
+  <param key="VERSION">01.00</param>
+</paramsfo>
