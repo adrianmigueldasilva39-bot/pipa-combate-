@@ -31,16 +31,16 @@ jobs:
           python3 - <<'PY'
           import zlib, struct
           W, H = 320, 176
-          # losangos vermelho e azul sobre céu de pôr do sol
-          pipas = [(90, 80, 34, (230, 50, 50)), (230, 96, 34, (50, 110, 230))]
+          bolas = [(110, 88, 34, (20, 20, 20)), (205, 88, 26, (245, 245, 245))]
           raw = b''
           for y in range(H):
               raw += b'\x00'
-              t = y / H
               for x in range(W):
-                  px = (int(70 + 185 * t), int(110 + 60 * t), int(200 - 120 * t))
-                  for cx, cy, s, col in pipas:
-                      if abs(x - cx) / (s * 0.7) + abs(y - cy) / s <= 1:
+                  px = (11, 90, 45)
+                  if x < 18 or x >= W - 18 or y < 18 or y >= H - 18:
+                      px = (109, 59, 22)
+                  for cx, cy, r, col in bolas:
+                      if (x - cx) ** 2 + (y - cy) ** 2 <= r * r:
                           px = col
                   raw += bytes(px)
           def chunk(t, d):
@@ -55,5 +55,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: pipa-combate-pkg
-          path: pipa.pkg
+          name: 8ball-ps3-pkg
+          path: 8ball.pkg
